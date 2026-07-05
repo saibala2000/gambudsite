@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMBUD Enterprises — Admin</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="admin">
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="/" class="brand">
+      <img class="brand-logo" src="/uploads/logo-default.svg" alt="Logo">
+      <span class="brand-name">GAMBUD Enterprises</span>
+    </a>
+    <nav class="nav-links">
+      <a href="/" data-page="home">Home</a>
+      <a href="/services.html" data-page="services">Services</a>
+      <a href="/media.html" data-page="media">Media</a>
+      <a href="/contact.html" data-page="contact">Contact Us</a>
+      <a href="/admin.html" class="admin-icon-link" title="Admin Login">⚙</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="admin-shell">
+  <div class="container">
+
+    <div class="login-card" id="login-card">
+      <h1>Admin Login</h1>
+      <div id="login-message" class="form-message"></div>
+      <form id="login-form" class="card-form" style="padding:0; box-shadow:none; border:none;">
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" required>
+        </div>
+        <button type="submit" class="btn">Log In</button>
+      </form>
+    </div>
+
+    <div class="admin-dashboard" id="admin-dashboard">
+      <div class="admin-topbar">
+        <div>
+          <h1 style="margin:0;">Admin Dashboard</h1>
+          <p style="margin:4px 0 0; color:var(--color-text-muted);">Signed in as <strong id="admin-username"></strong></p>
+        </div>
+        <button class="btn secondary" id="logout-btn">Log Out</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button data-tab="content" class="active">Site Content</button>
+        <button data-tab="services">Services</button>
+        <button data-tab="logo">Logo</button>
+        <button data-tab="media">Media</button>
+        <button data-tab="customers">Customers</button>
+      </div>
+
+      <!-- CONTENT PANEL -->
+      <div class="admin-panel active" data-panel="content">
+        <h2>Edit Page Content</h2>
+        <form id="content-form">
+          <div class="field">
+            <label>Company Name</label>
+            <input type="text" id="c-company-name">
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Hero Title</label>
+              <input type="text" id="c-hero-title">
+            </div>
+            <div class="field">
+              <label>Hero Subtitle</label>
+              <input type="text" id="c-hero-subtitle">
+            </div>
+          </div>
+          <div class="field">
+            <label>About Heading</label>
+            <input type="text" id="c-about-heading">
+          </div>
+          <div class="field">
+            <label>About Body</label>
+            <textarea id="c-about-body" rows="5"></textarea>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Contact Address</label>
+              <input type="text" id="c-address">
+            </div>
+            <div class="field">
+              <label>Contact Phone</label>
+              <input type="text" id="c-phone">
+            </div>
+          </div>
+          <div class="field">
+            <label>Contact Email</label>
+            <input type="email" id="c-email">
+          </div>
+          <button type="submit" class="btn" style="margin-top:12px;">Save Content</button>
+        </form>
+      </div>
+
+      <!-- SERVICES PANEL -->
+      <div class="admin-panel" data-panel="services">
+        <h2>Manage Services</h2>
+        <div id="services-list"></div>
+        <hr style="margin:28px 0; border:none; border-top:1px solid var(--color-border);">
+        <h2 id="service-form-heading">Add New Service</h2>
+        <form id="service-form">
+          <input type="hidden" id="s-id">
+          <div class="grid-2">
+            <div class="field">
+              <label>Icon (emoji)</label>
+              <input type="text" id="s-icon" placeholder="⭐" maxlength="4">
+            </div>
+            <div class="field">
+              <label>Title</label>
+              <input type="text" id="s-title" required>
+            </div>
+          </div>
+          <div class="field">
+            <label>Description</label>
+            <textarea id="s-description" rows="3" required></textarea>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button type="submit" class="btn" id="service-submit-btn">Add Service</button>
+            <button type="button" class="btn secondary" id="service-cancel-btn" style="display:none;">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- LOGO PANEL -->
+      <div class="admin-panel" data-panel="logo">
+        <h2>Website Logo</h2>
+        <div class="current-logo-preview">
+          <img id="current-logo-img" src="/uploads/logo-default.svg" alt="Current logo">
+          <span>Current logo</span>
+        </div>
+        <form id="logo-form">
+          <div class="field">
+            <label>Upload New Logo (PNG, JPG, or SVG)</label>
+            <input type="file" id="logo-file" accept="image/*" required>
+          </div>
+          <button type="submit" class="btn">Update Logo</button>
+        </form>
+      </div>
+
+      <!-- MEDIA PANEL -->
+      <div class="admin-panel" data-panel="media">
+        <h2>Manage Media</h2>
+        <div id="media-list"></div>
+        <hr style="margin:28px 0; border:none; border-top:1px solid var(--color-border);">
+        <h2>Add New Media</h2>
+        <form id="media-form">
+          <div class="grid-2">
+            <div class="field">
+              <label>Type</label>
+              <select id="m-type">
+                <option value="image">Image (upload)</option>
+                <option value="video">Video (upload)</option>
+                <option value="youtube">YouTube link</option>
+                <option value="link">External link</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Title</label>
+              <input type="text" id="m-title" required>
+            </div>
+          </div>
+          <div class="field" id="m-file-field">
+            <label>File</label>
+            <input type="file" id="m-file" accept="image/*,video/*">
+          </div>
+          <div class="field" id="m-url-field" style="display:none;">
+            <label>URL</label>
+            <input type="url" id="m-url" placeholder="https://...">
+          </div>
+          <button type="submit" class="btn">Add Media</button>
+        </form>
+      </div>
+
+      <!-- CUSTOMERS PANEL -->
+      <div class="admin-panel" data-panel="customers">
+        <h2>Customer Submissions</h2>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr><th>Name</th><th>Phone</th><th>Address</th><th>Message</th><th>Date</th><th></th></tr>
+            </thead>
+            <tbody id="customers-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="/js/nav.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

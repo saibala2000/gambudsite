@@ -1,0 +1,16 @@
+{
+  "name": "gambud-enterprises-website",
+  "version": "1.0.0",
+  "description": "GAMBUD Enterprises company website with admin panel",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "multer": "^2.0.0"
+  }
+}

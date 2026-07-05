@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMBUD Enterprises — Contact Us</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="contact">
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="/" class="brand">
+      <img class="brand-logo" src="/uploads/logo-default.svg" alt="Logo">
+      <span class="brand-name">GAMBUD Enterprises</span>
+    </a>
+    <nav class="nav-links">
+      <a href="/" data-page="home">Home</a>
+      <a href="/services.html" data-page="services">Services</a>
+      <a href="/media.html" data-page="media">Media</a>
+      <a href="/contact.html" data-page="contact">Contact Us</a>
+      <a href="/admin.html" class="admin-icon-link" title="Admin Login">⚙</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" style="padding-bottom:48px;">
+  <div class="container">
+    <h1>Contact Us</h1>
+    <p>We would love to hear from you. Send us a message and we'll get back to you shortly.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info-card">
+        <h2>Get in touch</h2>
+        <div class="info-row">
+          <div class="info-icon">📍</div>
+          <div id="contact-address">Loading...</div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📞</div>
+          <div id="contact-phone">Loading...</div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">✉️</div>
+          <div id="contact-email">Loading...</div>
+        </div>
+      </div>
+
+      <form class="card-form" id="contact-form">
+        <h2 style="margin:0;">Send a message</h2>
+        <div id="form-message" class="form-message"></div>
+        <div class="field">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" name="phone" required>
+        </div>
+        <div class="field">
+          <label for="address">Address</label>
+          <input type="text" id="address" name="address">
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4"></textarea>
+        </div>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="brand" style="justify-content:center;">
+      <span class="footer-company-name">GAMBUD Enterprises</span>
+    </div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/services.html">Services</a>
+      <a href="/media.html">Media</a>
+      <a href="/contact.html">Contact Us</a>
+    </div>
+    <small>&copy; <span id="year"></span> GAMBUD Enterprises. All rights reserved.</small>
+  </div>
+</footer>
+
+<script src="/js/nav.js"></script>
+<script src="/js/contact.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
