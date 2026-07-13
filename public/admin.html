@@ -56,7 +56,7 @@
       <div class="admin-tabs">
         <button data-tab="content" class="active">Site Content</button>
         <button data-tab="services">Services</button>
-        <button data-tab="logo">Logo</button>
+        <button data-tab="logo">Branding</button>
         <button data-tab="media">Media</button>
         <button data-tab="customers">Customers</button>
       </div>
@@ -147,6 +147,26 @@
             <input type="file" id="logo-file" accept="image/*" required>
           </div>
           <button type="submit" class="btn">Update Logo</button>
+        </form>
+
+        <hr style="margin:28px 0; border:none; border-top:1px solid var(--color-border);">
+
+        <h2>Home Page Background Video</h2>
+        <p class="hint" style="margin-bottom:16px;">Plays behind the hero text on the home page. Short, muted, looping clips work best.</p>
+        <div id="hero-video-preview-wrap" class="current-logo-preview" style="display:none;">
+          <video id="hero-video-preview" style="height:120px; width:auto; border-radius:8px;" muted loop autoplay playsinline></video>
+          <span>Current background video</span>
+        </div>
+        <div id="hero-video-empty" class="hint" style="margin-bottom:16px;">No background video set — the home page currently uses the default gradient background.</div>
+        <form id="hero-video-form">
+          <div class="field">
+            <label>Upload Video (MP4 recommended)</label>
+            <input type="file" id="hero-video-file" accept="video/*" required>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button type="submit" class="btn">Upload Video</button>
+            <button type="button" class="btn secondary" id="hero-video-remove-btn" style="display:none;">Remove Video</button>
+          </div>
         </form>
       </div>
 

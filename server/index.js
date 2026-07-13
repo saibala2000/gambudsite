@@ -85,6 +85,21 @@ app.post('/api/content/logo', requireAuth, upload.single('logo'), (req, res) => 
   res.json(data.content);
 });
 
+app.post('/api/content/hero-video', requireAuth, upload.single('video'), (req, res) => {
+  if (!req.file) return res.status(400).json({ error: 'No file uploaded' });
+  const data = getData();
+  data.content.hero.video = `/uploads/${req.file.filename}`;
+  save();
+  res.json(data.content);
+});
+
+app.delete('/api/content/hero-video', requireAuth, (req, res) => {
+  const data = getData();
+  data.content.hero.video = null;
+  save();
+  res.json(data.content);
+});
+
 // ---------- Services ----------
 app.get('/api/services', (req, res) => {
   res.json(getData().services);

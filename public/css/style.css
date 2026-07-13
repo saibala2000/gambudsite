@@ -173,9 +173,39 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- Hero ---------- */
 .hero {
+  position: relative;
+  overflow: hidden;
   padding: calc(var(--nav-height) + 96px) 24px 96px;
   background: radial-gradient(circle at 20% 20%, #e6f4fd 0%, #ffffff 55%);
   text-align: center;
+}
+
+.hero-video-bg {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.hero-overlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 20, 33, 0.6), rgba(6, 20, 33, 0.45));
+  z-index: 1;
+}
+
+.hero.has-video .hero-video-bg,
+.hero.has-video .hero-overlay {
+  display: block;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
 }
 
 .hero h1 {
@@ -189,6 +219,21 @@ a { color: inherit; text-decoration: none; }
   margin: 0 auto 32px;
   color: var(--color-text-muted);
   font-size: 1.15rem;
+}
+
+.hero.has-video h1,
+.hero.has-video p {
+  color: #ffffff;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+.hero.has-video .btn.secondary {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.hero.has-video .btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
 }
 
 .btn {

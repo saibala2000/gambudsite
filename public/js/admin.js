@@ -89,6 +89,25 @@
     document.getElementById('c-phone').value = content.contactInfo.phone || '';
     document.getElementById('c-email').value = content.contactInfo.email || '';
     document.getElementById('current-logo-img').src = content.logo;
+    updateHeroVideoPreview(content.hero.video);
+  }
+
+  function updateHeroVideoPreview(videoUrl) {
+    const wrap = document.getElementById('hero-video-preview-wrap');
+    const empty = document.getElementById('hero-video-empty');
+    const removeBtn = document.getElementById('hero-video-remove-btn');
+    const preview = document.getElementById('hero-video-preview');
+    if (videoUrl) {
+      preview.src = videoUrl;
+      wrap.style.display = 'flex';
+      empty.style.display = 'none';
+      removeBtn.style.display = 'inline-flex';
+    } else {
+      preview.removeAttribute('src');
+      wrap.style.display = 'none';
+      empty.style.display = 'block';
+      removeBtn.style.display = 'none';
+    }
   }
 
   document.getElementById('content-form').addEventListener('submit', async (e) => {
@@ -213,6 +232,33 @@
       document.querySelectorAll('.brand-logo').forEach(img => { img.src = content.logo + '?t=' + Date.now(); });
       fileInput.value = '';
       showToast('Logo updated');
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  });
+
+  document.getElementById('hero-video-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fileInput = document.getElementById('hero-video-file');
+    if (!fileInput.files.length) return;
+    const formData = new FormData();
+    formData.append('video', fileInput.files[0]);
+    try {
+      const content = await api('/api/content/hero-video', { method: 'POST', body: formData });
+      updateHeroVideoPreview(content.hero.video + '?t=' + Date.now());
+      fileInput.value = '';
+      showToast('Background video updated');
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  });
+
+  document.getElementById('hero-video-remove-btn').addEventListener('click', async () => {
+    if (!confirm('Remove the background video from the home page?')) return;
+    try {
+      await api('/api/content/hero-video', { method: 'DELETE' });
+      updateHeroVideoPreview(null);
+      showToast('Background video removed');
     } catch (err) {
       showToast(err.message, true);
     }

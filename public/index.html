@@ -25,8 +25,10 @@
   </div>
 </header>
 
-<section class="hero">
-  <div class="container">
+<section class="hero" id="hero-section">
+  <video class="hero-video-bg" id="hero-video" autoplay muted loop playsinline></video>
+  <div class="hero-overlay" id="hero-overlay"></div>
+  <div class="container hero-content">
     <h1 id="hero-title">Building Tomorrow, Today</h1>
     <p id="hero-subtitle">GAMBUD Enterprises delivers reliable, innovative solutions tailored to your business needs.</p>
     <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
@@ -90,6 +92,16 @@
     document.getElementById('hero-subtitle').textContent = c.hero.subtitle;
     document.getElementById('about-heading').textContent = c.about.heading;
     document.getElementById('about-body').textContent = c.about.body;
+
+    const heroSection = document.getElementById('hero-section');
+    const heroVideo = document.getElementById('hero-video');
+    if (c.hero.video) {
+      heroVideo.src = c.hero.video;
+      heroSection.classList.add('has-video');
+    } else {
+      heroVideo.removeAttribute('src');
+      heroSection.classList.remove('has-video');
+    }
   });
 </script>
 </body>

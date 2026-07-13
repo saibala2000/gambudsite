@@ -15,7 +15,8 @@ function defaultData() {
       companyName: 'GAMBUD Enterprises',
       hero: {
         title: 'Building Tomorrow, Today',
-        subtitle: 'GAMBUD Enterprises delivers reliable, innovative solutions tailored to your business needs.'
+        subtitle: 'GAMBUD Enterprises delivers reliable, innovative solutions tailored to your business needs.',
+        video: null
       },
       about: {
         heading: 'About Our Company',
